@@ -251,29 +251,14 @@
       transition:opacity 0.3s ease;
     }
 
-    .actions{display:flex;gap:15px;margin-top:35px;justify-content:center;flex-wrap:wrap}
-
-    .btn{
-      padding:14px 32px;border-radius:50px;border:none;
-      font-family:'Poppins', sans-serif;font-size:15px;font-weight:500;
-      cursor:pointer;transition:all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
-      position:relative;overflow:hidden;letter-spacing:0.5px;
+    .hint-text {
+      text-align: center;
+      font-size: 14px;
+      color: rgba(255,255,255,0.4);
+      margin-top: 10px;
+      font-weight: 300;
+      letter-spacing: 1px;
     }
-
-    .btn-primary{
-      background:linear-gradient(135deg, var(--accent-a) 0%, var(--accent-b) 100%);
-      color:#1a1530;box-shadow:0 8px 25px rgba(184,164,255,0.4);
-    }
-    .btn-primary:hover{transform:translateY(-3px) scale(1.05);box-shadow:0 12px 35px rgba(184,164,255,0.5)}
-    .btn-primary:disabled{opacity:0.6;cursor:not-allowed;transform:none}
-
-    .btn-secondary{
-      background:rgba(255,255,255,0.08);color:#f0e6ff;
-      border:1px solid rgba(255,255,255,0.15);backdrop-filter:blur(10px);
-    }
-    .btn-secondary:hover{background:rgba(255,255,255,0.15);transform:translateY(-2px);border-color:rgba(255,255,255,0.3)}
-    .btn:active{transform:scale(0.95)}
-    .loading{animation:pulse 1.5s ease-in-out infinite}
 
     .toast{
       position:fixed;bottom:30px;left:50%;
@@ -294,8 +279,6 @@
       .moon-container,.moon{width:150px;height:150px}
       .quote-display{padding:35px 30px;min-height:180px}
       .quote-text{font-size:22px}
-      .actions{flex-direction:column;width:100%}
-      .btn{width:100%}
     }
   </style>
 </head>
@@ -336,10 +319,7 @@
         <div class="quote-text" id="quoteText">Click the moon for a romantic quote ✨</div>
       </div>
 
-      <div class="actions">
-        <button class="btn btn-primary" id="generateBtn">✨ Whisper to the Moon</button>
-        <button class="btn btn-secondary" id="copyBtn">💫 Copy</button>
-      </div>
+      <p class="hint-text">touch the moon, receive its secrets</p>
     </div>
   </div>
 
@@ -347,7 +327,7 @@
 
   <script>
     // ============================================
-    // CREATE MOVING STARS (NO SHOOTING STARS)
+    // CREATE MOVING STARS
     // ============================================
     function createStars() {
       const container = document.getElementById('starsContainer');
@@ -499,11 +479,11 @@
       "You're the reason I believe in cosmic connections.",
       "The moon envies how you illuminate my world.",
       "The moon keeps a diary of every time you've made my heart skip.",
-      "I want to decode the language your eyes speak in starlight.",
-      "You're the reason the moon forgets which phase it's supposed to be.",
-      "The night sky rearranges itself just to frame your face perfectly.",
-      "I'd let moonlight teach me the map of your thoughts.",
-      "Your laughter is the sound the universe makes when it's happy.",
+"I want to decode the language your eyes speak in starlight.",
+"You're the reason the moon forgets which phase it's supposed to be.",
+"The night sky rearranges itself just to frame your face perfectly.",
+"I'd let moonlight teach me the map of your thoughts.",
+"Your laughter is the sound the universe makes when it's happy.",
 "The moon melts like silver wax when you walk beneath it.",
 "I want to discover all the secrets hidden in your midnight smile.",
 "You're the gravity that bends starlight in my direction.",
@@ -625,8 +605,6 @@
     // DOM ELEMENTS
     // ============================================
     const quoteText = document.getElementById('quoteText');
-    const generateBtn = document.getElementById('generateBtn');
-    const copyBtn = document.getElementById('copyBtn');
     const moonContainer = document.getElementById('moonContainer');
     const moon = document.getElementById('moon');
     const toast = document.getElementById('toast');
@@ -711,8 +689,6 @@
       if (isGenerating) return;
 
       isGenerating = true;
-      generateBtn.disabled = true;
-      generateBtn.textContent = '✨ Generating...';
 
       quoteText.style.opacity = '0.5';
       quoteText.classList.add('loading');
@@ -767,39 +743,12 @@
       }, 300);
 
       isGenerating = false;
-      generateBtn.disabled = false;
-      generateBtn.textContent = '✨ Whisper to the Moon ✨';
     }
 
     // ============================================
     // EVENT LISTENERS
     // ============================================
-    generateBtn.addEventListener('click', generateQuote);
     moonContainer.addEventListener('click', generateQuote);
-
-    copyBtn.addEventListener('click', async () => {
-      if (!currentQuote) {
-        showToast('Generate a quote first!');
-        return;
-      }
-      try {
-        await navigator.clipboard.writeText(currentQuote);
-        copyBtn.textContent = '✓ Copied!';
-        showToast('Quote copied! 💫');
-        setTimeout(() => copyBtn.textContent = '💫 Copy', 2000);
-      } catch (e) {
-        const ta = document.createElement('textarea');
-        ta.value = currentQuote;
-        ta.style.cssText = 'position:fixed;opacity:0';
-        document.body.appendChild(ta);
-        ta.select();
-        document.execCommand('copy');
-        document.body.removeChild(ta);
-        copyBtn.textContent = '✓ Copied!';
-        showToast('Quote copied! 💫');
-        setTimeout(() => copyBtn.textContent = '💫 Copy', 2000);
-      }
-    });
 
     // Keyboard shortcut
     document.addEventListener('keydown', (e) => {
